@@ -5,10 +5,10 @@ A small and portable study timer for keeping track of the time you spend learnin
 ## Introduction
 This is a mini study timer meant to track the time that you have spent studying. Its features include:
 
-- A 0.91" OLED display to display the timer
-- Buttons to control start/stop/pause/reset
+- A 0.91" OLED to display the timer
+- Buttons to control the timer
 - Visual indicator LEDs
-- Planned functionality with a rotary encoder to set time
+- A rotary encoder to set a countdown timer
 
 ## PCB
 My aim with the PCB was to make it relatively compact so that you could easily fit it into a backpack or pocket. But at the same time I also wanted to make it easy to work with since I am quite inexperienced with soldering and assembly.
@@ -52,17 +52,19 @@ To connect these pads to the PCB I will simply push a header pin through the hol
 At its core the code runs a basic timer with the buttons controlling its main functions.
 Here is a table showing the controls and functions of the timer:
 
-| Component | Function |
-|---|---|
-| SW1 (Left on PCB) | Starts/pauses timer |
-| SW2 (Right on PCB) | Resets and stops the timer |
-| Rotary Encoder (UNFINISHED FEATURE) | Sets a countdown timer |
-| Red LED | Lights up when timer is stopped |
-| Green LED | Lights up when timer is active |
+| Component | Timer Function | Countdown Function |
+|---|---|---|
+| SW1 (Left on PCB) | Starts/pauses timer | Switches between setting hours and minutes <br><br> Starts/pauses countdown when active |
+| SW2 (Right on PCB) | Resets and stops the timer | Toggles "timer setting mode" <br><br> Resets and stops countdown |
+| Rotary Encoder | N/A | Sets hours/minutes (max 100) |
+| Red LED | Lights up when timer is stopped | Lights up when timer is stopped |
+| Green LED | Lights up when timer is active | Lights up when timer is active |
 
-Unfortunately I was unable to completely finish the code for the rotary encoder in time, so right now the device can only count up the minutes and hours you have spent working.
+The countdown functions can be accessed when the timer is idle (completely reset), and SW2 is pressed to put the timer into "setting mode". The rotary encoder can then be used to set the hours/minutes along with SW1 to switch between them. After setting, SW2 can be pressed to stop setting the timer and then regular button functions apply (except of course with a countdown instead of a stopwatch). Finally, this cycle is simply repeated every time the user wants to set a countdown. 
 
-[Here](https://wokwi.com/projects/479273044321545217) is the simulation i've made on WokWi to test the current functions (Note: I have absolutely no idea why, but the green LED connected to D6 on the XIAO ESP32 C3 simply refuses to turn on)
+The different states of the timer are denoted with symbols as well, for example a pause symbol for when the timer is paused, an H or M for setting hours and minutes, as well as other indicators.
+
+[Here](https://wokwi.com/projects/479273044321545217) is the simulation i've made on WokWi to test the functions (Note: I have absolutely no idea why, but the green LED connected to D6 on the XIAO ESP32 C3 simply refuses to turn on. Also, some screen graphics are a little broken since WokWi doesn't have a component for a 0.91" OLED)
 
 ## BOM
 |Item                    |Qty|Supplier  |Cost/item|Total Cost|link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
